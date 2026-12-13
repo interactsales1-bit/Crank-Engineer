@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://7o2uqcuhfrug"]
+
+[ext_resource type="Script" uid="uid://cyeqw3pgynm7j" path="res://enemy scripts/enemy_2.gd" id="1_a4ywr"]
+[ext_resource type="Shader" uid="uid://eyf4u2hgcjr5" path="res://scripts/player.tres" id="1_oh86k"]
+[ext_resource type="Texture2D" uid="uid://nt3veuw5pej2" path="res://assets/ene,i.png" id="2_a4ywr"]
+[ext_resource type="Script" uid="uid://cewja5smo662a" path="res://scripts/hurt_box.gd" id="3_k4auq"]
+[ext_resource type="Texture2D" uid="uid://b7btvf0vc1msd" path="res://assets/shadow.png" id="5_k4auq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5uy6h"]
+resource_local_to_scene = true
+shader = ExtResource("1_oh86k")
+shader_parameter/BooleanParameter = true
+shader_parameter/Color = Color(1, 1, 1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xwavj"]
+size = Vector2(28, 28)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_md484"]
+radius = 16.0
+height = 36.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xcf42"]
+radius = 100.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qg2vh"]
+radius = 140.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_m751u"]
+radius = 20.248457
+
+[sub_resource type="Animation" id="Animation_smehm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:material:shader_parameter/BooleanParameter")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_ur7pv"]
+resource_name = "hit_flash"
+length = 0.2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:material:shader_parameter/BooleanParameter")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4ra3w"]
+_data = {
+&"RESET": SubResource("Animation_smehm"),
+&"hit_flash": SubResource("Animation_ur7pv")
+}
+
+[node name="Enemy2" type="CharacterBody2D" unique_id=644000032]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_a4ywr")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=690973371]
+material = SubResource("ShaderMaterial_5uy6h")
+position = Vector2(9.536743e-07, -4.7683716e-07)
+scale = Vector2(2, 2)
+texture = ExtResource("2_a4ywr")
+region_enabled = true
+region_rect = Rect2(34, 0, 14, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1998445375]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_xwavj")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1353714177]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=50928182]
+position = Vector2(0, 3)
+shape = SubResource("CapsuleShape2D_md484")
+
+[node name="enter_area" type="Area2D" parent="." unique_id=709725020]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="enter_area" unique_id=956330605]
+visible = false
+shape = SubResource("CircleShape2D_xcf42")
+
+[node name="exit_area" type="Area2D" parent="." unique_id=1994473993]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="exit_area" unique_id=495048051]
+visible = false
+shape = SubResource("CircleShape2D_qg2vh")
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=713117392]
+visible = false
+z_index = 1
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("3_k4auq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=635907356]
+shape = SubResource("CircleShape2D_m751u")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1137794976]
+libraries/ = SubResource("AnimationLibrary_4ra3w")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=921050677]
+visible = false
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1642782613]
+z_index = -1
+position = Vector2(0, 10)
+scale = Vector2(2.21875, 1.9062499)
+texture = ExtResource("5_k4auq")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="enter_area" to="." method="_on_enter_area_body_entered"]
+[connection signal="body_exited" from="exit_area" to="." method="_on_exit_area_body_exited"]
+[connection signal="body_entered" from="HurtBox" to="." method="_on_hurt_box_body_entered"]

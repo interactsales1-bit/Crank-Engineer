@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://cdovjmj8jxdu6"]
+
+[ext_resource type="Texture2D" uid="uid://djmoxyh57ug" path="res://assets/game.png" id="1_rnjyy"]
+[ext_resource type="Script" uid="uid://cxo2w3npg5ity" path="res://scripts/line.gd" id="2_rnjyy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qg2vh"]
+size = Vector2(273.5, 116)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xcf42"]
+size = Vector2(20, 118)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m751u"]
+size = Vector2(21, 115)
+
+[node name="Node2D" type="Node2D" unique_id=1336699732]
+
+[node name="wrong" type="Area2D" parent="." unique_id=871535489]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wrong" unique_id=36242500]
+visible = false
+position = Vector2(147.75, 1)
+shape = SubResource("RectangleShape2D_qg2vh")
+debug_color = Color(0.9882353, 0, 0, 0.41960785)
+
+[node name="Sprite2D" type="Sprite2D" parent="wrong" unique_id=904752827]
+position = Vector2(-136.21875, 1.3359356)
+scale = Vector2(31.80469, 14.416015)
+texture = ExtResource("1_rnjyy")
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 8)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="wrong" unique_id=1611570313]
+visible = false
+position = Vector2(-147.75, 1)
+shape = SubResource("RectangleShape2D_qg2vh")
+debug_color = Color(0.98803645, 0, 0, 0.42000002)
+
+[node name="Sprite2D2" type="Sprite2D" parent="wrong" unique_id=1313417679]
+position = Vector2(137, 1)
+scale = Vector2(31.80469, 14.416015)
+texture = ExtResource("1_rnjyy")
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 8)
+
+[node name="right" type="Area2D" parent="." unique_id=269639740]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="right" unique_id=1271432280]
+shape = SubResource("RectangleShape2D_xcf42")
+debug_color = Color(0.14733289, 0.6460767, 0, 0.46400002)
+
+[node name="Sprite2D" type="Sprite2D" parent="right" unique_id=1389836327]
+position = Vector2(0.50000054, 0.49999824)
+scale = Vector2(2.375, 14.375001)
+texture = ExtResource("1_rnjyy")
+region_enabled = true
+region_rect = Rect2(8, 8, 8, 8)
+
+[node name="collider" type="CharacterBody2D" parent="." unique_id=102480586]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collider" unique_id=1251115707]
+position = Vector2(-275.5, 0.5)
+shape = SubResource("RectangleShape2D_m751u")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="collider" unique_id=762345917]
+position = Vector2(276, 0)
+shape = SubResource("RectangleShape2D_m751u")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1865688603]
+zoom = Vector2(0.2, 0.2)
+
+[node name="line" type="CharacterBody2D" parent="." unique_id=1455782155]
+script = ExtResource("2_rnjyy")
+
+[node name="Sprite2D" type="Sprite2D" parent="line" unique_id=691252676]
+position = Vector2(0.49999952, 1.4999981)
+scale = Vector2(2.3750002, 14.375001)
+texture = ExtResource("1_rnjyy")
+region_enabled = true
+region_rect = Rect2(8, 0, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="line" unique_id=1997406645]
+shape = SubResource("RectangleShape2D_xcf42")
+
+[node name="ray_cast_right" type="RayCast2D" parent="line" unique_id=603029759]
+target_position = Vector2(25, 0)
+
+[node name="ray_cast_left" type="RayCast2D" parent="line" unique_id=2052315628]
+target_position = Vector2(-25, 0)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=469204638]
+z_index = -1
+offset_left = -588.0
+offset_top = -326.0
+offset_right = 564.0
+offset_bottom = 322.0
+color = Color(0, 0, 0, 0.26500002)
+
+[connection signal="body_entered" from="wrong" to="line" method="_on_wrong_body_entered"]
+[connection signal="body_entered" from="right" to="line" method="_on_right_body_entered"]

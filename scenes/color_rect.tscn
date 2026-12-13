@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bb2uhhwvqfvbm"]
+
+[ext_resource type="Texture2D" uid="uid://qi2frpamkg01" path="res://assets/cranky.png" id="1_letgk"]
+[ext_resource type="Script" uid="uid://dyk3r5v1ndypy" path="res://scripts/crank.gd" id="2_8vh4q"]
+[ext_resource type="Texture2D" uid="uid://dqayd8h60rc4w" path="res://assets/crank.png" id="3_hss0p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sam43"]
+size = Vector2(10, 18)
+
+[node name="ColorRect" type="ColorRect" unique_id=301578417]
+z_index = -1
+offset_left = -245.0
+offset_top = -167.0
+offset_right = 562.0
+offset_bottom = 336.0
+color = Color(0, 0, 0, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1989930986]
+
+[node name="Cranky" type="Sprite2D" parent="CanvasLayer" unique_id=1289311248]
+position = Vector2(142, 78)
+texture = ExtResource("1_letgk")
+
+[node name="wrong" type="Area2D" parent="CanvasLayer" unique_id=238775548]
+position = Vector2(-31, -44)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="CanvasLayer/wrong" unique_id=1360499578]
+position = Vector2(-22, 36)
+polygon = PackedVector2Array(190, 121, 190, 139, 146, 128, 141, 94, 144, 78, 145, 39, 194, 8, 255, 34, 258, 108, 243, 145, 200, 139, 200, 121, 225, 96, 224, 64, 198, 46, 166, 68, 167, 101)
+
+[node name="right" type="Area2D" parent="CanvasLayer" unique_id=1967280386]
+position = Vector2(142, 75)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/right" unique_id=2045572320]
+position = Vector2(0, 47)
+shape = SubResource("RectangleShape2D_sam43")
+debug_color = Color(0.7532812, 0.45780593, 1.92523e-07, 0.41960785)
+
+[node name="Crank" type="CharacterBody2D" parent="CanvasLayer" unique_id=1271366237]
+position = Vector2(142, 75)
+script = ExtResource("2_8vh4q")
+
+[node name="Crank" type="Sprite2D" parent="CanvasLayer/Crank" unique_id=2063545161]
+position = Vector2(0, 5)
+texture = ExtResource("3_hss0p")
+region_enabled = true
+region_rect = Rect2(5, 1, 53, 63)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/Crank" unique_id=585182261]
+position = Vector2(0, 47)
+shape = SubResource("RectangleShape2D_sam43")
+
+[connection signal="body_entered" from="CanvasLayer/wrong" to="CanvasLayer/Crank" method="_on_wrong_body_entered"]
+[connection signal="body_entered" from="CanvasLayer/right" to="CanvasLayer/Crank" method="_on_right_body_entered"]

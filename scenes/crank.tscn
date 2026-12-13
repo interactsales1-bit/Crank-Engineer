@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cjv86lecij8io"]
+
+[ext_resource type="PackedScene" uid="uid://bb2uhhwvqfvbm" path="res://scenes/color_rect.tscn" id="1_dcasg"]
+
+[node name="Crank" type="CanvasLayer" unique_id=2050608270]
+
+[node name="ColorRect" parent="." unique_id=301578417 instance=ExtResource("1_dcasg")]

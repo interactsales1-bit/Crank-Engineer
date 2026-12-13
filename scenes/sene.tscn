@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cvt22uelpcdnb"]
+
+[ext_resource type="Shader" uid="uid://bkjw3u4cxm44o" path="res://scripts/transition.gdshader" id="1_ca3vr"]
+[ext_resource type="Texture2D" uid="uid://dx0fkig7vcbsf" path="res://assets/circle.png" id="2_0gwa5"]
+[ext_resource type="Script" uid="uid://ctgpnm1vwur6e" path="res://scripts/scene_transition.gd" id="3_k8d08"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sam43"]
+shader = ExtResource("1_ca3vr")
+shader_parameter/mask_texture = ExtResource("2_0gwa5")
+shader_parameter/zoom = 0.0830000039425
+shader_parameter/strength = 0.0
+shader_parameter/center = Vector2(0.5, 0.5)
+
+[node name="scene transition" type="CanvasLayer" unique_id=526643637]
+layer = 115
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1717759953 groups=["sene"]]
+material = SubResource("ShaderMaterial_sam43")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_k8d08")
+duration_in = 1.0
+duration_out = 1.0

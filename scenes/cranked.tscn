@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://cn1g8cj1pkhnf"]
+
+[ext_resource type="Script" uid="uid://0f0hfg5xu634" path="res://scripts/cranked.gd" id="1_250mk"]
+[ext_resource type="Script" uid="uid://dyk3r5v1ndypy" path="res://scripts/crank.gd" id="1_qcvvy"]
+[ext_resource type="Texture2D" uid="uid://dqayd8h60rc4w" path="res://assets/crank.png" id="2_250mk"]
+[ext_resource type="Texture2D" uid="uid://qi2frpamkg01" path="res://assets/cranky.png" id="3_3v5bj"]
+[ext_resource type="Texture2D" uid="uid://csk7wiu8c7nro" path="res://assets/color.png" id="5_3v5bj"]
+[ext_resource type="Texture2D" uid="uid://cit0lyvgh0wek" path="res://assets/space.png" id="6_3r115"]
+[ext_resource type="FontFile" uid="uid://4t2qubs7c667" path="res://assets/text/PixelOperator8.ttf" id="7_30qfo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3e4ou"]
+size = Vector2(10, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sam43"]
+size = Vector2(43, 60)
+
+[node name="Cranked" type="Control" unique_id=1813434017]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_250mk")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=854641750]
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=246271780]
+offset_right = 334.0
+offset_bottom = 178.0
+
+[node name="Cranky" type="Sprite2D" parent="CanvasLayer/Panel" unique_id=703948881]
+position = Vector2(142, 78)
+texture = ExtResource("3_3v5bj")
+
+[node name="Crank" type="CharacterBody2D" parent="CanvasLayer/Panel" unique_id=1026571455]
+position = Vector2(142, 75)
+rotation = 0.0017453292
+script = ExtResource("1_qcvvy")
+
+[node name="Crank" type="Sprite2D" parent="CanvasLayer/Panel/Crank" unique_id=1072515741]
+position = Vector2(0, 5)
+texture = ExtResource("2_250mk")
+region_enabled = true
+region_rect = Rect2(5, 1, 53, 63)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/Panel/Crank" unique_id=1602937075]
+position = Vector2(0, 47)
+shape = SubResource("RectangleShape2D_3e4ou")
+
+[node name="wrong" type="Area2D" parent="CanvasLayer/Panel" unique_id=788222503]
+position = Vector2(-31, -44)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="CanvasLayer/Panel/wrong" unique_id=1060117358]
+position = Vector2(-22, 36)
+polygon = PackedVector2Array(190, 121, 190, 139, 146, 128, 141, 94, 144, 78, 145, 39, 194, 8, 255, 34, 258, 108, 243, 145, 200, 139, 200, 121, 225, 96, 224, 64, 198, 46, 166, 68, 167, 101)
+
+[node name="right" type="Area2D" parent="CanvasLayer/Panel" unique_id=1162908506]
+position = Vector2(142, 75)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/Panel/right" unique_id=85576995]
+position = Vector2(0, 47)
+shape = SubResource("RectangleShape2D_3e4ou")
+debug_color = Color(0.7532812, 0.45780593, 1.92523e-07, 0.41960785)
+
+[node name="color" type="Sprite2D" parent="CanvasLayer/Panel" unique_id=168318367]
+position = Vector2(142, 18)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_3v5bj")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Timer" type="Timer" parent="CanvasLayer/Panel" unique_id=1813940133]
+wait_time = 0.07
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel" unique_id=820182636]
+position = Vector2(231, 33)
+texture = ExtResource("6_3r115")
+
+[node name="Label" type="Label" parent="CanvasLayer/Panel/Sprite2D" unique_id=1130243982]
+offset_left = -18.0
+offset_top = 8.0
+offset_right = 46.0
+offset_bottom = 31.0
+theme_override_fonts/font = ExtResource("7_30qfo")
+text = "on 11"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1371020065]
+position = Vector2(240, 75)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=204874601]
+position = Vector2(73, -44)
+shape = SubResource("RectangleShape2D_sam43")
+
+[connection signal="body_entered" from="CanvasLayer/Panel/wrong" to="CanvasLayer/Panel/Crank" method="_on_wrong_body_entered"]
+[connection signal="body_entered" from="CanvasLayer/Panel/right" to="CanvasLayer/Panel/Crank" method="_on_right_body_entered"]
+[connection signal="timeout" from="CanvasLayer/Panel/Timer" to="." method="_on_timer_timeout"]

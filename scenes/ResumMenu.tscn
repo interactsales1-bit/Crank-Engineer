@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://bclvpb0inbvfl"]
+
+[ext_resource type="Script" uid="uid://ccosh2xc40vh7" path="res://scripts/canvas_layer.gd" id="1_7u4mv"]
+[ext_resource type="Texture2D" uid="uid://c21ad7ce3jx2x" path="res://assets/Cursor.png" id="2_pmvmb"]
+[ext_resource type="Script" uid="uid://dhgbse31tonkt" path="res://scripts/cursor.gd" id="3_icmhl"]
+[ext_resource type="Texture2D" uid="uid://dsayi62tugkik" path="res://assets/r3.png" id="4_t7ypx"]
+[ext_resource type="Texture2D" uid="uid://ms8qujpmhdhc" path="res://assets/r1.png" id="5_lef38"]
+[ext_resource type="Texture2D" uid="uid://c1ehbwjq380vh" path="res://assets/r2.png" id="6_grxht"]
+[ext_resource type="Texture2D" uid="uid://l3dxwrv0xnhe" path="res://assets/q3.png" id="7_q3yg8"]
+[ext_resource type="Texture2D" uid="uid://n6dt18gqdwl5" path="res://assets/q1.png" id="8_yg6p5"]
+[ext_resource type="Texture2D" uid="uid://bpv6nhmn3igyo" path="res://assets/q2.png" id="9_bbrqa"]
+
+[node name="ResumeMenu" type="CanvasLayer" unique_id=566369776]
+layer = 106
+script = ExtResource("1_7u4mv")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1665400316]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.49400002)
+
+[node name="Cursor" type="CanvasLayer" parent="." unique_id=544640229]
+layer = 13216
+scale = Vector2(2, 2)
+transform = Transform2D(2, 0, 0, 2, 0, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Cursor" unique_id=1718043355]
+z_index = 4096
+position = Vector2(14, 9)
+scale = Vector2(2, 2)
+texture = ExtResource("2_pmvmb")
+script = ExtResource("3_icmhl")
+
+[node name="button" type="TextureButton" parent="." unique_id=1762085727]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -27.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+texture_normal = ExtResource("4_t7ypx")
+texture_pressed = ExtResource("5_lef38")
+texture_hover = ExtResource("6_grxht")
+stretch_mode = 5
+
+[node name="QuitButton" type="TextureButton" parent="." unique_id=2085819159]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = 18.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+texture_normal = ExtResource("7_q3yg8")
+texture_pressed = ExtResource("8_yg6p5")
+texture_hover = ExtResource("9_bbrqa")
+
+[connection signal="pressed" from="button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]

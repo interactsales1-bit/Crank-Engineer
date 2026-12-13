@@ -1,0 +1,29 @@
+[gd_resource type="VisualShader" format=3 uid="uid://eyf4u2hgcjr5"]
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_l7jjt"]
+parameter_name = "Color"
+default_value_enabled = true
+default_value = Color(0.07395855, 0.0070423516, 0, 1)
+
+[sub_resource type="VisualShaderNodeBooleanParameter" id="VisualShaderNodeBooleanParameter_8clwq"]
+parameter_name = "BooleanParameter"
+default_value_enabled = true
+
+[sub_resource type="VisualShaderNodeIf" id="VisualShaderNodeIf_r62xi"]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_lwqvg"]
+input_name = "color"
+
+[resource]
+mode = 1
+flags/light_only = false
+nodes/fragment/0/position = Vector2(640, 120)
+nodes/fragment/2/node = SubResource("VisualShaderNodeColorParameter_l7jjt")
+nodes/fragment/2/position = Vector2(-160, 380)
+nodes/fragment/3/node = SubResource("VisualShaderNodeBooleanParameter_8clwq")
+nodes/fragment/3/position = Vector2(-160, 160)
+nodes/fragment/4/node = SubResource("VisualShaderNodeIf_r62xi")
+nodes/fragment/4/position = Vector2(240, 220)
+nodes/fragment/5/node = SubResource("VisualShaderNodeInput_lwqvg")
+nodes/fragment/5/position = Vector2(-200, 620)
+nodes/fragment/connections = PackedInt32Array(3, 0, 4, 0, 4, 0, 0, 0, 2, 0, 4, 3, 5, 0, 4, 4, 5, 0, 4, 5)

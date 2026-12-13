@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dej8fhametp4r"]
+
+[ext_resource type="Script" uid="uid://b758ykxuentcf" path="res://scripts/bullet.gd" id="1_y25gk"]
+[ext_resource type="Texture2D" uid="uid://cgok1clsi7nbw" path="res://assets/gun.png" id="2_y25gk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sam43"]
+size = Vector2(8, 6)
+
+[node name="Bullet" type="Node2D" unique_id=1900177451]
+script = ExtResource("1_y25gk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=432577428]
+texture = ExtResource("2_y25gk")
+region_enabled = true
+region_rect = Rect2(40, 0, 8, 8)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=61312275]
+disable_mode = 2
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1199417933]
+shape = SubResource("RectangleShape2D_sam43")
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=920218736]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=587016741]
+shape = SubResource("RectangleShape2D_sam43")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Area2D2" to="." method="_on_area_2d_2_body_entered"]

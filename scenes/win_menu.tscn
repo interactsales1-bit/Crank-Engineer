@@ -1,0 +1,179 @@
+[gd_scene format=3 uid="uid://fkxjyjohb3p4"]
+
+[ext_resource type="Script" uid="uid://b36uvvjdpakpm" path="res://scripts/win_menu.gd" id="1_0v1ms"]
+[ext_resource type="Texture2D" uid="uid://n6dt18gqdwl5" path="res://assets/q1.png" id="1_7shsi"]
+[ext_resource type="Texture2D" uid="uid://cjuxk2r3pj7o5" path="res://assets/playeryyy-Sheet.png" id="2_dmaew"]
+[ext_resource type="Texture2D" uid="uid://b7btvf0vc1msd" path="res://assets/shadow.png" id="3_ah3fa"]
+[ext_resource type="FontFile" uid="uid://qt15dmrfcgqj" path="res://assets/text/PixelOperator8-Bold.ttf" id="4_dmaew"]
+[ext_resource type="Texture2D" uid="uid://dhbu0tfg0wi8p" path="res://assets/pa3.png" id="5_a5eom"]
+[ext_resource type="Texture2D" uid="uid://336rp8qnbo55" path="res://assets/pa1.png" id="6_0v1ms"]
+[ext_resource type="Texture2D" uid="uid://b26jf53qv6kmo" path="res://assets/pa2.png" id="7_oi50r"]
+[ext_resource type="Texture2D" uid="uid://l3dxwrv0xnhe" path="res://assets/q3.png" id="8_68ft6"]
+[ext_resource type="Texture2D" uid="uid://bpv6nhmn3igyo" path="res://assets/q2.png" id="9_rf6yc"]
+[ext_resource type="Texture2D" uid="uid://c21ad7ce3jx2x" path="res://assets/Cursor.png" id="11_68ft6"]
+[ext_resource type="Script" uid="uid://dhgbse31tonkt" path="res://scripts/cursor.gd" id="12_rf6yc"]
+[ext_resource type="Script" uid="uid://bmu1k57b856kf" path="res://scripts/panel.gd" id="13_rf6yc"]
+[ext_resource type="FontFile" uid="uid://4t2qubs7c667" path="res://assets/text/PixelOperator8.ttf" id="14_vi6v2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5dd4i"]
+atlas = ExtResource("2_dmaew")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_svtp6"]
+atlas = ExtResource("2_dmaew")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1dfpl"]
+atlas = ExtResource("2_dmaew")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qywvv"]
+atlas = ExtResource("2_dmaew")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1xbon"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5dd4i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_svtp6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1dfpl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qywvv")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sam43"]
+bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0)
+
+[node name="Win Menu" type="Control" unique_id=1286196518]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -77.0
+offset_right = -37.0
+offset_bottom = 40.0
+script = ExtResource("1_0v1ms")
+
+[node name="BackGround" type="Sprite2D" parent="." unique_id=1640127491]
+z_index = -136
+position = Vector2(536, 317)
+scale = Vector2(150.69444, 323.50003)
+texture = ExtResource("1_7shsi")
+region_enabled = true
+region_rect = Rect2(4, 1, 9, 2)
+
+[node name="player" type="AnimatedSprite2D" parent="." unique_id=1518472470]
+position = Vector2(141, 79)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_1xbon")
+autoplay = "default"
+
+[node name="Sprite2D2" type="Sprite2D" parent="player" unique_id=1708251232]
+z_index = -1
+position = Vector2(0, 5)
+texture = ExtResource("3_ah3fa")
+
+[node name="you win" type="Label" parent="." unique_id=550140663]
+layout_mode = 0
+offset_left = 163.0
+offset_top = 123.0
+offset_right = 277.0
+offset_bottom = 146.0
+theme_override_fonts/font = ExtResource("4_dmaew")
+text = "You Win!"
+
+[node name="play again" type="TextureButton" parent="." unique_id=354101931]
+layout_mode = 0
+offset_left = 125.0
+offset_top = 45.0
+offset_right = 185.0
+offset_bottom = 60.0
+texture_normal = ExtResource("5_a5eom")
+texture_pressed = ExtResource("6_0v1ms")
+texture_hover = ExtResource("7_oi50r")
+
+[node name="QuitButton" type="TextureButton" parent="." unique_id=1960735467]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 106.0
+offset_top = 6.0
+offset_right = 136.0
+offset_bottom = 21.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("8_68ft6")
+texture_pressed = ExtResource("1_7shsi")
+texture_hover = ExtResource("9_rf6yc")
+
+[node name="Cursor" type="CanvasLayer" parent="." unique_id=504814184]
+layer = 13216
+scale = Vector2(2, 2)
+transform = Transform2D(2, 0, 0, 2, 0, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Cursor" unique_id=1436888526]
+z_index = 4096
+position = Vector2(14, 9)
+scale = Vector2(2, 2)
+texture = ExtResource("11_68ft6")
+script = ExtResource("12_rf6yc")
+
+[node name="Panel" type="Panel" parent="." unique_id=2101411853]
+layout_mode = 0
+offset_left = 295.0
+offset_top = 69.0
+offset_right = 351.0
+offset_bottom = 122.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_sam43")
+script = ExtResource("13_rf6yc")
+
+[node name="min" type="Label" parent="Panel" unique_id=1925272984]
+layout_mode = 0
+offset_left = -46.0
+offset_right = -6.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("14_vi6v2")
+text = "00:"
+
+[node name="sec" type="Label" parent="Panel" unique_id=1456864315]
+layout_mode = 0
+offset_left = -12.0
+offset_right = 28.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("14_vi6v2")
+text = "00:"
+
+[node name="milisec" type="Label" parent="Panel" unique_id=171282887]
+layout_mode = 0
+offset_left = 23.0
+offset_right = 65.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("14_vi6v2")
+text = "000"
+horizontal_alignment = 2
+
+[node name="Label" type="Label" parent="Panel" unique_id=494380599]
+layout_mode = 0
+offset_left = -111.0
+offset_right = -45.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("14_vi6v2")
+text = "Time:"
+
+[node name="Timer" type="Timer" parent="Panel" unique_id=891498713]
+
+[connection signal="pressed" from="play again" to="." method="_on_play_again_pressed"]
+[connection signal="pressed" from="play again" to="Panel" method="_on_play_again_pressed"]
+[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="timeout" from="Panel/Timer" to="Panel" method="_on_timer_timeout"]

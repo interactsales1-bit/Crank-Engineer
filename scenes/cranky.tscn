@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cpcvhgusbhxvr"]
+
+[ext_resource type="PackedScene" uid="uid://cjv86lecij8io" path="res://scenes/crank.tscn" id="1_bxhfi"]
+
+[node name="cranky" type="Node2D" unique_id=1764740207]
+z_index = 30
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=389588514]
+
+[node name="Crank" parent="." unique_id=2050608270 instance=ExtResource("1_bxhfi")]
